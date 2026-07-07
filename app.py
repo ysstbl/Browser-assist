@@ -1,17 +1,39 @@
+# Install Python packages
+!pip install -q -U playwright nest-asyncio
+
+# Install Linux dependencies
+!playwright install-deps
+
+# Install Chromium
+!python -m playwright install chromium
+
+# Fix asyncio for notebooks
+import nest_asyncio
+nest_asyncio.apply()
+
+# Install required package
+!pip install -q -U langchain-google-genai
+
+# Standard library
 import os
-!pip install -U langchain-google-genai
+import asyncio
+from typing import Any, Dict, List, Literal, Optional
+
+# Google Colab
 from google.colab import userdata
+
+# Pydantic
+from pydantic import BaseModel, Field
+from typing_extensions import TypedDict
+
+# LangChain
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.prompts import ChatPromptTemplate
-from typing import Dict, Any
-from pydantic import BaseModel, Field
-from typing import Literal, Optional
-from typing import List, Dict, Any
-from typing_extensions import TypedDict
-import asyncio
-from typing import Dict, Any
+
+# LangGraph
 from langgraph.graph import StateGraph, END
-from typing import Literal
+
+# Playwright
 from playwright.async_api import async_playwright
 
 
@@ -35,8 +57,7 @@ class AgentAction(BaseModel):
         description="Your internal step-by-step reasoning explaining why you are choosing this action."
     )
 
-from typing import List, Dict, Any
-from typing_extensions import TypedDict
+
 
 class AgentState(TypedDict):
     user_goal: str
